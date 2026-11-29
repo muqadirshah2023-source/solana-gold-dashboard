@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Gold Terminal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a0f;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid #342713;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{margin:0;color:#e8bd62;font-size:23px;letter-spacing:1px}
+.sub{color:#8e8a80;font-size:12px;margin-top:6px}
+.status{border:1px solid #80632c;color:#e8bd62;padding:8px 13px;border-radius:20px;font-size:11px}
+main{max-width:1250px;margin:auto;padding:25px 5%}
+h2{font-size:13px;color:#d9ad54;letter-spacing:2px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#191710,#101116);border:1px solid #40331c;border-radius:13px;padding:19px}
+.card small{color:#a49a85;font-size:11px;letter-spacing:1px}
+.value{font-size:25px;font-weight:bold;margin-top:12px;color:#f0d18a}
+.note{font-size:11px;color:#777;margin-top:8px}
+.panel{background:#111319;border:1px solid #30291c;border-radius:13px;padding:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #292929;font-size:12px}
+th{color:#b89a5c}
+.empty{text-align:center;color:#777;padding:28px}
+.gold{color:#e8bd62}
+footer{text-align:center;color:#777;padding:30px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>✦ SOLANA GOLD TERMINAL</h1>
+  <div class="sub">MEMECOIN INTELLIGENCE · MARKET MONITOR</div>
+ </div>
+ <div class="status">● PUBLIC DASHBOARD · PAPER MODE</div>
+</header>
+<main>
+ <h2>MARKET OVERVIEW</h2>
+ <div class="grid">
+  <div class="card"><small>BOT STATUS</small><div class="value">OFFLINE</div><div class="note">Waiting for secure data feed</div></div>
+  <div class="card"><small>TOTAL PNL</small><div class="value">— SOL</div><div class="note">No live data connected</div></div>
+  <div class="card"><small>OPEN POSITIONS</small><div class="value">—</div><div class="note">Awaiting bot connection</div></div>
+  <div class="card"><small>WIN RATE</small><div class="value">— %</div><div class="note">No trade history received</div></div>
+  <div class="card"><small>BUY ACTIVITY</small><div class="value">—</div><div class="note">Awaiting activity feed</div></div>
+  <div class="card"><small>SELL ACTIVITY</small><div class="value">—</div><div class="note">Awaiting activity feed</div></div>
+ </div>
+
+ <h2>🚀 NEWLY DISCOVERED COINS</h2>
+ <div class="panel">
+  <table>
+   <thead><tr><th>TOKEN</th><th>PRICE</th><th>LIQUIDITY</th><th>STATUS</th></tr></thead>
+   <tbody><tr><td colspan="4" class="empty">Waiting for new token data...</td></tr></tbody>
+  </table>
+ </div>
+
+ <h2>📈 BUY / SELL ACTIVITY</h2>
+ <div class="panel">
+  <table>
+   <thead><tr><th>TIME</th><th>TOKEN</th><th>ACTION</th><th>RESULT</th></tr></thead>
+   <tbody><tr><td colspan="4" class="empty">No activity received yet</td></tr></tbody>
+  </table>
+ </div>
+
+ <h2>💼 OPEN POSITIONS</h2>
+ <div class="panel">
+  <table>
+   <thead><tr><th>TOKEN</th><th>ENTRY PRICE</th><th>CURRENT PRICE</th><th>CHANGE</th></tr></thead>
+   <tbody><tr><td colspan="4" class="empty">No open positions received</td></tr></tbody>
+  </table>
+ </div>
+</main>
+<footer> SOLANA GOLD TERMINAL · PUBLIC READ-ONLY VIEW · PAPER TRADING </footer>
+</body>
+</html>
