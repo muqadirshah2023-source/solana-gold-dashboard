@@ -64,10 +64,14 @@ footer{text-align:center;color:#666;font-size:11px;padding:22px}
 </div>
 
 <div class="toolbar">
+<input id="coinSearch" type="text" placeholder="🔎 Search coin name or symbol..." oninput="render()" style="background:#171717;color:#fff;border:1px solid #735b23;border-radius:7px;padding:11px;min-width:220px">
 <button class="active" onclick="setFilter('ALL',this)">ALL COINS</button>
 <button onclick="setFilter('BUY',this)">🟢 BUY PRESSURE</button>
 <button onclick="setFilter('SELL',this)">🔴 SELL PRESSURE</button>
 <button onclick="setFilter('RISK',this)">⚠️ RISK</button>
+<button onclick="sortCoins('volume')">📊 TOP VOLUME</button>
+<button onclick="sortCoins('buys')">🟢 TOP BUYS</button>
+<button onclick="sortCoins('new')">🆕 NEWEST</button>
 <button onclick="loadData()">↻ REFRESH</button>
 </div>
 
@@ -98,7 +102,7 @@ const PROFILE_API="https://api.dexscreener.com/token-profiles/latest/v1";
 const PAIR_API="https://api.dexscreener.com/token-pairs/v1/solana/";
 let coins=[];
 let filter="ALL";
-
+let sortMode="new";
 function num(v){return Number(v)||0}
 function fmt(v){
  if(!v)return "$0";
@@ -165,7 +169,7 @@ async function loadData(){
   document.getElementById("status").textContent="Connection problem: "+e.message;
  }
 }
-function render(){
+function render(){ const search = (document.getElementById("coinSearch")?.value || "").toLowerCase().trim();
  let buyTotal=0,sellTotal=0,volumeTotal=0;
  coins.forEach(c=>{
   const tx=c.pair.txns?.h24||{};
@@ -177,7 +181,9 @@ function render(){
  document.getElementById("volume").textContent=fmt(volumeTotal);
  document.getElementById("buys").textContent=buyTotal.toLocaleString();
  document.getElementById("sells").textContent=sellTotal.toLocaleString();
- const filtered=coins.filter(c=>{
+ const filtered=coins.filter(c=>{ const name=(c.pair.baseToken?.name||"").toLowerCase();
+const symbol=(c.pair.baseToken?.symbol||"").toLowerCase();
+if(search && !name.includes(search) && !symbol.includes(search)) return false;
   const tx=c.pair.txns?.h24||{};
   const pressure=getPressure(num(tx.buys),num(tx.sells));
   const risk=riskLevel(num(c.pair.liquidity?.usd));
@@ -218,6 +224,13 @@ function render(){
   <td><a href="${esc(chart)}" target="_blank" rel="noopener">CHART ↗</a></td>
   </tr>`;
  }).join("");
+}
+ function sortCoins(mode){
+ sortMode=mode;
+ if(mode==="volume") coins.sort((a,b)=>num(b.pair.volume?.h24)-num(a.pair.volume?.h24));
+ if(mode==="buys") coins.sort((a,b)=>num(b.pair.txns?.h24?.buys)-num(a.pair.txns?.h24?.buys));
+ if(mode==="new") coins.sort((a,b)=>num(b.pair.pairCreatedAt)-num(a.pair.pairCreatedAt));
+ render();
 }
 function setFilter(f,btn){
  filter=f;
