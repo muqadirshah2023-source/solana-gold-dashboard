@@ -78,8 +78,7 @@ footer{text-align:center;color:#666;font-size:11px;padding:22px}
 <div class="tablebox">
 <table>
 <thead>
-<tr>
-<th>#</th><th>COIN</th><th>PRICE USD</th>
+<tr><th>#</th><th>COIN</th><th>AGE</th><th>PRICE USD</th>
 <th>5M</th><th>1H</th><th>24H</th>
 <th>LIQUIDITY</th><th>24H VOL</th>
 <th>BUY TX</th><th>SELL TX</th>
@@ -112,6 +111,13 @@ function fmt(v){
  return "$"+v.toFixed(v<1?6:2);
 }
 function price(v){
+ function ageLabel(createdAt){
+ const mins=Math.max(0,Math.floor((Date.now()-Number(createdAt))/60000));
+ if(!createdAt)return "UNKNOWN";
+ if(mins<5)return "🆕 NEW";
+ if(mins<60)return "🟢 FRESH";
+ return Math.floor(mins/60)+"h OLD";
+}
  if(!v)return "$0";
  if(v<0.000001)return "$"+v.toExponential(2);
  if(v<0.01)return "$"+v.toFixed(8);
@@ -210,11 +216,13 @@ if(search && !name.includes(search) && !symbol.includes(search)) return false;
   return `<tr>
   <td>${i+1}</td>
   <td><span class="coin">${esc(p.baseToken?.name||"Unknown")}</span><br><span class="symbol">${esc(p.baseToken?.symbol||"")}</span></td>
+  <td>${ageLabel(p.pairCreatedAt)}</td>
   <td>${price(num(p.priceUsd))}</td>
   <td>${change(p.priceChange?.m5)}</td>
   <td>${change(p.priceChange?.h1)}</td>
   <td>${change(p.priceChange?.h24)}</td>
   <td>${fmt(liq)}</td>
+  <td>${ageLabel(p.pairCreatedAt)}</td>
   <td>${fmt(num(p.volume?.h24))}</td>
   <td class="green">${b.toLocaleString()}</td>
   <td class="red">${s.toLocaleString()}</td>
