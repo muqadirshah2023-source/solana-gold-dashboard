@@ -1,250 +1,271 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOLANA GOLD SCANNER</title>
+<title>Solana Gold Intelligence Terminal</title>
 <style>
+:root{--gold:#e7b84b;--bg:#090909;--panel:#141414;--line:#39301d;--muted:#aaa;--green:#00d99a;--red:#ff5252}
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#eee;font-family:Arial,Helvetica,sans-serif}
-header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#111,#25200b,#111);border-bottom:1px solid #b99230}
-h1{color:#e6bc50;margin:0;font-size:27px;letter-spacing:2px}
-.sub{color:#999;margin-top:8px;font-size:12px}
-.wrap{max-width:1450px;margin:auto;padding:16px}
-.status{color:#aaa;font-size:12px;margin:12px 0}
-.live{color:#42e88b}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{background:#121212;border:1px solid #302816;border-radius:12px;padding:17px}
-.card small{color:#999}
-.card h2{color:#e8c35a;margin:9px 0 0;font-size:24px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-button{background:#171717;color:#e5c15a;border:1px solid #735b23;border-radius:7px;padding:10px 15px;cursor:pointer}
-button:hover,button.active{background:#a17b22;color:#000}
-.tablebox{overflow-x:auto;background:#111;border:1px solid #302816;border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:1100px}
-th{color:#d8b44a;background:#19160e;padding:13px 10px;text-align:left;font-size:12px}
-td{padding:12px 10px;border-top:1px solid #252525;font-size:12px;white-space:nowrap}
-tr:hover{background:#191919}
-.coin{font-weight:bold;color:#f0d071}
-.symbol{color:#999}
-.green{color:#3de28a}
-.red{color:#ff6262}
-.yellow{color:#f4c542}
-.badge{padding:5px 8px;border-radius:5px;font-weight:bold;font-size:10px}
-.buy{background:#123a24;color:#46e48c}
-.sell{background:#401c1c;color:#ff6666}
-.neutral{background:#3a3217;color:#e9c34e}
-.risk{background:#42231a;color:#ff9b63}
-a{color:#e6bd52;text-decoration:none}
-footer{text-align:center;color:#666;font-size:11px;padding:22px}
-.loading{text-align:center;padding:35px;color:#d9b54b}
-@media(max-width:750px){
- .cards{grid-template-columns:repeat(2,1fr)}
- h1{font-size:21px}
- .wrap{padding:10px}
- .card{padding:12px}
- .card h2{font-size:19px}
-}
+body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(120deg,#17130a,#080808);border-bottom:1px solid var(--gold)}
+h1{margin:0;color:var(--gold);font-size:25px;letter-spacing:1px}
+.sub{color:#aaa;font-size:12px;margin-top:7px}
+.wrap{max-width:1500px;margin:auto;padding:16px}
+.status{color:var(--green);font-size:12px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+.card small{display:block;color:var(--muted);font-size:11px}
+.card strong{display:block;color:var(--gold);font-size:22px;margin-top:9px;overflow-wrap:anywhere}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+input,select,button{background:#171717;color:white;border:1px solid #66501f;border-radius:7px;padding:11px;font-size:13px}
+input{flex:1;min-width:190px}
+button{cursor:pointer}
+button:hover,button.active{background:#5b4519;border-color:var(--gold)}
+.section-title{color:var(--gold);font-size:16px;margin:22px 0 10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:1100px;font-size:12px}
+th{background:#1b170d;color:var(--gold);text-align:left;padding:13px 10px;white-space:nowrap}
+td{padding:12px 10px;border-top:1px solid #292929;white-space:nowrap}
+tr:hover td{background:#17150f}
+.coin{font-weight:bold;color:#fff}
+.symbol{font-size:10px;color:#999}
+.green{color:var(--green)}.red{color:var(--red)}
+.badge{padding:5px 7px;border-radius:5px;background:#282218;color:var(--gold);font-size:10px}
+.risk{color:#ffb74d}.danger{color:var(--red)}.safe{color:var(--green)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.star{font-size:18px;color:var(--gold);cursor:pointer}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{padding:10px 0;border-bottom:1px solid #292929;font-size:12px}
+footer{padding:25px 10px;text-align:center;color:#777;font-size:11px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}h1{font-size:20px}.wrap{padding:10px}.card strong{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
-<h1>⚡ SOLANA GOLD SCANNER</h1>
-<div class="sub">LIVE MARKET MONITOR • NEW COINS • BUY / SELL PRESSURE</div>
+<h1>✦ SOLANA GOLD TERMINAL</h1>
+<div class="sub">LIVE MARKET INTELLIGENCE · TOKEN SCANNER · GOLD EDITION</div>
 </header>
-
 <div class="wrap">
-<div class="status">● <span class="live">LIVE SCANNER</span> &nbsp;|&nbsp; <span id="status">Connecting to market data...</span></div>
+<div class="status" id="status">● CONNECTING TO SOLANA MARKET...</div>
 
-<div class="cards">
-<div class="card"><small>COINS SCANNED</small><h2 id="count">0</h2></div>
-<div class="card"><small>24H VOLUME (DISPLAYED COINS)</small><h2 id="volume">$0</h2></div>
-<div class="card"><small>BUY TRANSACTIONS</small><h2 class="green" id="buys">0</h2></div>
-<div class="card"><small>SELL TRANSACTIONS</small><h2 class="red" id="sells">0</h2></div>
+<div class="stats">
+<div class="card"><small>SCANNED COINS</small><strong id="total">0</strong></div>
+<div class="card"><small>DISPLAYED 24H VOLUME</small><strong id="volume">$0</strong></div>
+<div class="card"><small>BUY TRANSACTIONS</small><strong id="buys">0</strong></div>
+<div class="card"><small>SELL TRANSACTIONS</small><strong id="sells">0</strong></div>
 </div>
 
 <div class="toolbar">
-<input id="coinSearch" type="text" placeholder="🔎 Search coin name or symbol..." oninput="render()" style="background:#171717;color:#fff;border:1px solid #735b23;border-radius:7px;padding:11px;min-width:220px">
+<input id="search" placeholder="🔎 Search name or symbol..." oninput="render()">
 <button class="active" onclick="setFilter('ALL',this)">ALL COINS</button>
 <button onclick="setFilter('BUY',this)">🟢 BUY PRESSURE</button>
 <button onclick="setFilter('SELL',this)">🔴 SELL PRESSURE</button>
 <button onclick="setFilter('RISK',this)">⚠️ RISK</button>
-<button onclick="sortCoins('volume')">📊 TOP VOLUME</button>
-<button onclick="sortCoins('buys')">🟢 TOP BUYS</button>
-<button onclick="sortCoins('new')">🆕 NEWEST</button>
+<button onclick="setFilter('WATCH',this)">⭐ WATCHLIST</button>
+<select id="sort" onchange="render()">
+<option value="new">Newest first</option>
+<option value="volume">Top volume</option>
+<option value="buys">Top buys</option>
+<option value="liquidity">Top liquidity</option>
+</select>
 <button onclick="loadData()">↻ REFRESH</button>
 </div>
 
-<div class="tablebox">
+<div class="two">
+<div class="panel">
+<div class="section-title">🏆 TOP 10 TRENDING COINS</div>
+<div id="top10">Waiting for market data...</div>
+</div>
+<div class="panel">
+<div class="section-title">🚨 MARKET ALERTS</div>
+<div id="alerts">Waiting for market data...</div>
+</div>
+</div>
+
+<div class="section-title">📊 LIVE SOLANA TOKEN SCANNER</div>
+<div class="table-wrap">
 <table>
-<thead>
-<tr><th>#</th><th>COIN</th><th>AGE</th><th>PRICE USD</th>
+<thead><tr>
+<th>#</th><th>COIN</th><th>AGE</th><th>PRICE USD</th>
 <th>5M</th><th>1H</th><th>24H</th>
 <th>LIQUIDITY</th><th>24H VOL</th>
 <th>BUY TX</th><th>SELL TX</th>
-<th>MARKET CAP</th><th>PRESSURE</th><th>RISK</th><th>CHART</th>
-</tr>
-</thead>
-<tbody id="tbody">
-<tr><td colspan="14" class="loading">Loading Solana market...</td></tr>
-</tbody>
+<th>MARKET CAP</th><th>PRESSURE</th><th>RISK</th><th>CHART</th><th>★</th>
+</tr></thead>
+<tbody id="rows"><tr><td colspan="16">Loading market data...</td></tr></tbody>
 </table>
 </div>
-<footer>
-Read-only market scanner • Data from DexScreener • No wallet connected • No trading enabled<br>
-Buy/Sell pressure is based on transaction counts only and is NOT financial advice.
-</footer>
+<div class="sub" style="margin-top:12px">Last update: <span id="updated">—</span> · Auto refresh: 60 seconds</div>
 </div>
+<footer>
+SOLANA GOLD TERMINAL · READ-ONLY MARKET SCANNER<br>
+Market transaction counts are not personal trades or buy recommendations. Risk labels are basic liquidity checks, not security audits. No wallet connection or trade execution.
+</footer>
 
 <script>
 const PROFILE_API="https://api.dexscreener.com/token-profiles/latest/v1";
-const PAIR_API="https://api.dexscreener.com/token-pairs/v1/solana/";
 let coins=[];
 let filter="ALL";
-let sortMode="new";
-function num(v){return Number(v)||0}
-function fmt(v){
- if(!v)return "$0";
+let busy=false;
+let watchlist=JSON.parse(localStorage.getItem("solGoldWatchlist")||"[]");
+
+const $=id=>document.getElementById(id);
+const n=v=>Number(v)||0;
+const money=v=>{
+ v=n(v);
  if(v>=1e9)return "$"+(v/1e9).toFixed(2)+"B";
  if(v>=1e6)return "$"+(v/1e6).toFixed(2)+"M";
- if(v>=1e3)return "$"+(v/1e3).toFixed(2)+"K";
- return "$"+v.toFixed(v<1?6:2);
-}
-function price(v){
- function ageLabel(createdAt){
- const mins=Math.max(0,Math.floor((Date.now()-Number(createdAt))/60000));
- if(!createdAt)return "UNKNOWN";
- if(mins<5)return "🆕 NEW";
- if(mins<60)return "🟢 FRESH";
- return Math.floor(mins/60)+"h OLD";
-}
+ if(v>=1e3)return "$"+(v/1e3).toFixed(1)+"K";
+ if(v===0)return "$0";
+ return "$"+v.toFixed(v<0.01?6:2);
+};
+const price=v=>{
+ v=n(v);
  if(!v)return "$0";
  if(v<0.000001)return "$"+v.toExponential(2);
  if(v<0.01)return "$"+v.toFixed(8);
  if(v<1)return "$"+v.toFixed(6);
  return "$"+v.toFixed(4);
+};
+const change=v=>{
+ if(v===undefined||v===null)return "—";
+ return `<span class="${n(v)>=0?"green":"red"}">${n(v)>0?"+":""}${n(v).toFixed(2)}%</span>`;
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ageLabel(createdAt){
+ if(!createdAt)return "UNKNOWN";
+ const mins=Math.max(0,Math.floor((Date.now()-n(createdAt))/60000));
+ if(mins<5)return "🆕 NEW";
+ if(mins<60)return "🟢 FRESH";
+ if(mins<1440)return Math.floor(mins/60)+"h OLD";
+ return Math.floor(mins/1440)+"d OLD";
 }
-function change(v){
- if(v===null||v===undefined)return "-";
- return `<span class="${v>=0?'green':'red'}">${v>=0?'+':''}${Number(v).toFixed(2)}%</span>`;
+function pressure(p){
+ const b=n(p.txns?.h24?.buys),s=n(p.txns?.h24?.sells);
+ if(b>s)return "🟢 BUY";
+ if(s>b)return "🔴 SELL";
+ return "⚪ NEUTRAL";
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function getPressure(b,s){
- if(b>s)return "BUY";
- if(s>b)return "SELL";
- return "NEUTRAL";
-}
-function riskLevel(liq){
- if(liq<5000)return "LOW LIQUIDITY";
- if(liq<20000)return "CAUTION";
- return "CHECK";
-}
-async function getPairs(address){
- try{
-  const r=await fetch(PAIR_API+address);
-  if(!r.ok)return [];
-  return await r.json();
- }catch(e){return []}
-}
-async function loadData(){
- document.getElementById("status").textContent="Fetching latest token profiles...";
- try{
-  const res=await fetch(PROFILE_API);
-  if(!res.ok)throw new Error("Market API unavailable");
-  const profiles=await res.json();
-  const sol=profiles.filter(x=>x.chainId==="solana"&&x.tokenAddress);
-  document.getElementById("status").textContent="Scanning "+sol.length+" token profiles...";
-  const limited=sol.slice(0,30);
-  const results=await Promise.all(limited.map(async p=>{
-   const pairs=await getPairs(p.tokenAddress);
-   if(!Array.isArray(pairs)||!pairs.length)return null;
-   const valid=pairs.filter(x=>x.chainId==="solana"&&x.baseToken);
-   if(!valid.length)return null;
-   valid.sort((a,b)=>num(b.pairCreatedAt)-num(a.pairCreatedAt));
-   const pair=valid[0];
-   return {profile:p,pair};
-  }));
-  coins=results.filter(Boolean);
-  coins.sort((a,b)=>num(b.pair.pairCreatedAt)-num(a.pair.pairCreatedAt));
-  render();
-  document.getElementById("status").innerHTML=
-   `<span class="live">LIVE</span> • Updated ${new Date().toLocaleTimeString()} • Auto refresh 60 seconds`;
- }catch(e){
-  document.getElementById("status").textContent="Connection problem: "+e.message;
- }
-}
-function render(){ const search = (document.getElementById("coinSearch")?.value || "").toLowerCase().trim();
- let buyTotal=0,sellTotal=0,volumeTotal=0;
- coins.forEach(c=>{
-  const tx=c.pair.txns?.h24||{};
-  buyTotal+=num(tx.buys);
-  sellTotal+=num(tx.sells);
-  volumeTotal+=num(c.pair.volume?.h24);
- });
- document.getElementById("count").textContent=coins.length;
- document.getElementById("volume").textContent=fmt(volumeTotal);
- document.getElementById("buys").textContent=buyTotal.toLocaleString();
- document.getElementById("sells").textContent=sellTotal.toLocaleString();
- const filtered=coins.filter(c=>{ const name=(c.pair.baseToken?.name||"").toLowerCase();
-const symbol=(c.pair.baseToken?.symbol||"").toLowerCase();
-if(search && !name.includes(search) && !symbol.includes(search)) return false;
-  const tx=c.pair.txns?.h24||{};
-  const pressure=getPressure(num(tx.buys),num(tx.sells));
-  const risk=riskLevel(num(c.pair.liquidity?.usd));
-  if(filter==="BUY")return pressure==="BUY";
-  if(filter==="SELL")return pressure==="SELL";
-  if(filter==="RISK")return risk==="LOW LIQUIDITY"||risk==="CAUTION";
-  return true;
- });
- const tbody=document.getElementById("tbody");
- if(!filtered.length){
-  tbody.innerHTML='<tr><td colspan="14" class="loading">No coins in this filter right now.</td></tr>';
-  return;
- }
- tbody.innerHTML=filtered.map((c,i)=>{
-  const p=c.pair;
-  const tx=p.txns?.h24||{};
-  const b=num(tx.buys),s=num(tx.sells);
-  const pressure=getPressure(b,s);
-  const liq=num(p.liquidity?.usd);
-  const risk=riskLevel(liq);
-  const badge=pressure==="BUY"?"buy":pressure==="SELL"?"sell":"neutral";
-  const riskBadge=risk==="LOW LIQUIDITY"?"risk":risk==="CAUTION"?"risk":"neutral";
-  const chart=p.url||("https://dexscreener.com/solana/"+p.pairAddress);
-  return `<tr>
-  <td>${i+1}</td>
-  <td><span class="coin">${esc(p.baseToken?.name||"Unknown")}</span><br><span class="symbol">${esc(p.baseToken?.symbol||"")}</span></td>
-  <td>${ageLabel(p.pairCreatedAt)}</td>
-  <td>${price(num(p.priceUsd))}</td>
-  <td>${change(p.priceChange?.m5)}</td>
-  <td>${change(p.priceChange?.h1)}</td>
-  <td>${change(p.priceChange?.h24)}</td>
-  <td>${fmt(liq)}</td>
-  <td>${ageLabel(p.pairCreatedAt)}</td>
-  <td>${fmt(num(p.volume?.h24))}</td>
-  <td class="green">${b.toLocaleString()}</td>
-  <td class="red">${s.toLocaleString()}</td>
-  <td>${fmt(num(p.marketCap||p.fdv))}</td>
-  <td><span class="badge ${badge}">${pressure==="BUY"?"BUY PRESSURE":pressure==="SELL"?"SELL PRESSURE":"NEUTRAL"}</span></td>
-  <td><span class="badge ${riskBadge}">${risk}</span></td>
-  <td><a href="${esc(chart)}" target="_blank" rel="noopener">CHART ↗</a></td>
-  </tr>`;
- }).join("");
-}
- function sortCoins(mode){
- sortMode=mode;
- if(mode==="volume") coins.sort((a,b)=>num(b.pair.volume?.h24)-num(a.pair.volume?.h24));
- if(mode==="buys") coins.sort((a,b)=>num(b.pair.txns?.h24?.buys)-num(a.pair.txns?.h24?.buys));
- if(mode==="new") coins.sort((a,b)=>num(b.pair.pairCreatedAt)-num(a.pair.pairCreatedAt));
- render();
+function risk(p){
+ const liq=n(p.liquidity?.usd);
+ if(liq<5000)return ["LOW LIQUIDITY","danger"];
+ if(liq<20000)return ["CAUTION","risk"];
+ return ["CHECK TOKEN","safe"];
 }
 function setFilter(f,btn){
  filter=f;
- document.querySelectorAll(".toolbar button").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".toolbar button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
  render();
+}
+function toggleWatch(address){
+ if(watchlist.includes(address))watchlist=watchlist.filter(x=>x!==address);
+ else watchlist.push(address);
+ localStorage.setItem("solGoldWatchlist",JSON.stringify(watchlist));
+ render();
+}
+function render(){
+ const search=$("search").value.toLowerCase().trim();
+ let list=coins.filter(c=>{
+  const p=c.pair,b=p.baseToken||{};
+  const name=(b.name||"").toLowerCase(),sym=(b.symbol||"").toLowerCase();
+  if(search&&!name.includes(search)&&!sym.includes(search))return false;
+  const pr=pressure(p);
+  if(filter==="BUY"&&!pr.includes("BUY"))return false;
+  if(filter==="SELL"&&!pr.includes("SELL"))return false;
+  if(filter==="RISK"&&n(p.liquidity?.usd)>=20000)return false;
+  if(filter==="WATCH"&&!watchlist.includes(c.address))return false;
+  return true;
+ });
+ const sort=$("sort").value;
+ list.sort((a,b)=>{
+  if(sort==="volume")return n(b.pair.volume?.h24)-n(a.pair.volume?.h24);
+  if(sort==="buys")return n(b.pair.txns?.h24?.buys)-n(a.pair.txns?.h24?.buys);
+  if(sort==="liquidity")return n(b.pair.liquidity?.usd)-n(a.pair.liquidity?.usd);
+  return n(b.pair.pairCreatedAt)-n(a.pair.pairCreatedAt);
+ });
+ $("rows").innerHTML=list.length?list.map((c,i)=>{
+  const p=c.pair,b=p.baseToken||{},r=risk(p);
+  const buys=n(p.txns?.h24?.buys),sells=n(p.txns?.h24?.sells);
+  const watched=watchlist.includes(c.address);
+  const chart="https://dexscreener.com/solana/"+encodeURIComponent(p.pairAddress||c.address);
+  return `<tr>
+  <td>${i+1}</td>
+  <td><span class="coin">${esc(b.name||"Unknown")}</span><br><span class="symbol">${esc(b.symbol||"")}</span></td>
+  <td>${ageLabel(p.pairCreatedAt)}</td>
+  <td>${price(p.priceUsd)}</td>
+  <td>${change(p.priceChange?.m5)}</td>
+  <td>${change(p.priceChange?.h1)}</td>
+  <td>${change(p.priceChange?.h24)}</td>
+  <td>${money(p.liquidity?.usd)}</td>
+  <td>${money(p.volume?.h24)}</td>
+  <td class="green">${buys.toLocaleString()}</td>
+  <td class="red">${sells.toLocaleString()}</td>
+  <td>${money(p.marketCap||p.fdv)}</td>
+  <td>${pressure(p)}</td>
+  <td class="${r[1]}">${r[0]}</td>
+  <td><a href="${chart}" target="_blank" rel="noopener">CHART ↗</a></td>
+  <td><span class="star" onclick="toggleWatch('${esc(c.address)}')">${watched?"★":"☆"}</span></td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="16">No matching coins found.</td></tr>`;
+ const shown=coins;
+ $("total").textContent=shown.length;
+ $("volume").textContent=money(shown.reduce((a,c)=>a+n(c.pair.volume?.h24),0));
+ $("buys").textContent=shown.reduce((a,c)=>a+n(c.pair.txns?.h24?.buys),0).toLocaleString();
+ $("sells").textContent=shown.reduce((a,c)=>a+n(c.pair.txns?.h24?.sells),0).toLocaleString();
+
+ const top=[...coins].sort((a,b)=>n(b.pair.volume?.h24)-n(a.pair.volume?.h24)).slice(0,10);
+ $("top10").innerHTML=top.length?top.map((c,i)=>`<div class="item">${i+1}. <b>${esc(c.pair.baseToken?.symbol||c.pair.baseToken?.name||"Unknown")}</b> <span style="float:right;color:var(--gold)">${money(c.pair.volume?.h24)}</span></div>`).join(""):"No data yet";
+
+ const alerts=[];
+ coins.forEach(c=>{
+  const p=c.pair,b=p.baseToken||{},name=esc(b.symbol||b.name||"Token");
+  const buys=n(p.txns?.h24?.buys),sells=n(p.txns?.h24?.sells),liq=n(p.liquidity?.usd);
+  if(liq<5000)alerts.push("⚠️ "+name+": very low liquidity");
+  if(buys>=100&&buys>sells*2)alerts.push("🟢 "+name+": high buy transaction count");
+  if(sells>=100&&sells>buys*2)alerts.push("🔴 "+name+": high sell transaction count");
+ });
+ $("alerts").innerHTML=alerts.length?alerts.slice(0,12).map(x=>`<div class="item">${x}</div>`).join(""):"No alerts from current basic checks.";
+}
+async function loadData(){
+ if(busy)return;
+ busy=true;
+ $("status").textContent="● SCANNING LATEST SOLANA TOKEN PROFILES...";
+ try{
+  const response=await fetch(PROFILE_API);
+  if(!response.ok)throw new Error("Profile API HTTP "+response.status);
+  const profiles=await response.json();
+  const tokens=profiles.filter(x=>x.chainId==="solana"&&x.tokenAddress).slice(0,30);
+  const results=await Promise.allSettled(tokens.map(async t=>{
+   const r=await fetch("https://api.dexscreener.com/token-pairs/v1/solana/"+encodeURIComponent(t.tokenAddress));
+   if(!r.ok)throw new Error("Pair request failed");
+   const pairs=await r.json();
+   return pairs.filter(p=>p.chainId==="solana"&&p.baseToken?.address?.toLowerCase()===t.tokenAddress.toLowerCase());
+  }));
+  const all=[];
+  results.forEach(r=>{if(r.status==="fulfilled")all.push(...r.value)});
+  const best=new Map();
+  all.forEach(p=>{
+   const addr=p.baseToken.address;
+   const old=best.get(addr);
+   if(!old||n(p.liquidity?.usd)>n(old.liquidity?.usd))best.set(addr,p);
+  });
+  coins=[...best.entries()].map(([address,pair])=>({address,pair}));
+  coins.sort((a,b)=>n(b.pair.pairCreatedAt)-n(a.pair.pairCreatedAt));
+  if(!coins.length)throw new Error("No Solana pairs returned. Try again shortly.");
+  $("status").textContent="● LIVE DATA CONNECTED · "+coins.length+" TOKENS FOUND";
+  $("status").style.color="var(--green)";
+  $("updated").textContent=new Date().toLocaleTimeString();
+  render();
+ }catch(e){
+  $("status").textContent="● CONNECTION PROBLEM: "+e.message;
+  $("status").style.color="var(--red)";
+  if(!coins.length)$("rows").innerHTML='<tr><td colspan="16">Could not load market data. Check connection and refresh.</td></tr>';
+ }finally{busy=false}
 }
 loadData();
 setInterval(loadData,60000);
